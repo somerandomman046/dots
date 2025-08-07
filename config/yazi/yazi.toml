@@ -1,0 +1,4 @@
+[mgr]
+prepend_previewers = true
+preview_script = "~/.config/yazi/preview.sh"
+

@@ -1,0 +1,4 @@
+(xinput float 7 &&  xdotool key super+n && sleep 0.1 && xinput reattach 7 3)
+cp ~/.cache/wal/colors-dunstrc ~/.config/dunst/dunstrc 
+pkill dunst
+dunst

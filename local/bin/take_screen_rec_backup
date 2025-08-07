@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+
+VID_DIR="$HOME/screenshots/videos"
+VID_NAME="video_$(date '+%a__%b%d__%H_%M_%S').mp4"
+VID_PATH="$VID_DIR/$VID_NAME"
+LOG_FILE="/tmp/ffmpeg_record.log"
+
+# This is your system audio monitor source (what you hear)
+AUDIO_DEVICE="alsa_output.pci-0000_00_1f.3.analog-stereo.monitor"
+
+record() {
+  mkdir -p "$VID_DIR"
+
+  ffmpeg \
+    -f x11grab -s 1366x768 -i :0.0+0,0 \
+    -f pulse -i "$AUDIO_DEVICE" \
+    -c:v h264 -qp 0 -c:a aac -b:a 192k \
+    "$VID_PATH" > "$LOG_FILE" 2>&1 &
+
+  pid=$!
+  sleep 0.5
+
+  if ! kill -0 "$pid" 2>/dev/null; then
+    notify-send -u critical "FFmpeg failed. See $LOG_FILE"
+    echo "FFmpeg error log:"
+    cat "$LOG_FILE"
+    return 1
+  fi
+
+  echo "$pid" > /tmp/recpid
+  echo "Rec •" > /tmp/recordingicon
+  pkill -RTMIN+3 dwmblocks
+  notify-send -t 500 -h string:bgcolor:#a3be8c "Recording started"
+}
+
+end() {
+  if [[ -f /tmp/recpid ]]; then
+    pid=$(cat /tmp/recpid)
+    if kill -0 "$pid" 2>/dev/null; then
+      kill -15 "$pid"
+    fi
+    rm -f /tmp/recpid
+  fi
+
+  echo "     " > /tmp/recordingicon
+  pkill -RTMIN+3 dwmblocks
+  notify-send -t 500 -h string:bgcolor:#bf616a "Recording ended"
+}
+
+# Toggle recording on/off
+if [[ -f /tmp/recpid ]]; then
+  end
+else
+  record
+fi
+

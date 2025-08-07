@@ -1,0 +1,45 @@
+[global]
+    font = "CaskaydiaMonoNerdFontMono-Bold 10"
+    markup = full
+    format = "%s\n%b"
+    sort = true
+    indicate_hidden = yes
+    alignment = left
+    show_age_threshold = 60
+    word_wrap = yes
+    ignore_newline = no
+    idle_threshold = 120
+    width = 300
+    height = (0, 50)
+    monitor = 0
+    offset = (533, 710)
+    stack_duplicates = true
+    hide_duplicate_count = true
+    icon_position = left
+    timeout = 1500
+    separator_height = 2
+    padding = 10
+    horizontal_padding = 10
+    frame_width = 2
+    transparency = 0
+    frame_color = "#8d4937"
+    corner_radius = 5
+    min_icon_size = 32
+    max_icon_size = 32
+
+[urgency_low]
+    foreground = "#0e0a05"
+    background = "#e9cbda"
+    timeout = 3
+
+[urgency_normal]
+    foreground = "#0e0a05"
+    background = "#874b40"
+    timeout = 5
+
+[urgency_critical]
+    background = "#e9cbda"
+    foreground = "#0e0a05"
+    frame_color = "#8d4937"
+    timeout = 15
+
